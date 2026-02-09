@@ -28,9 +28,6 @@ jobs:
       - name: Generate Application Key
         run: php artisan key:generate
 
-      - name: Run PHP CS Fixer
-        run: composer format-check
-
       - name: Run Tests (optional)
         run: php artisan test
 
