@@ -17,8 +17,7 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, xml, ctype, json, bcmath, pdo_mysql
           coverage: none
-
-
+          
       - name: Install Composer Dependencies
         run: composer install --no-dev --optimize-autoloader --prefer-dist --no-interaction
 
