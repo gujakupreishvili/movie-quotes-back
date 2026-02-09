@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "lint": "echo 'Linting skipped for backend'"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
