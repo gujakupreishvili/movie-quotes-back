@@ -1,35 +1,52 @@
-name: Deploy on server
+name: Deploy Laravel Backend
+
 on:
   push:
     branches:
       - main
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          node-version: 20
-      - name: copy env file
+          php-version: '8.2'
+          extensions: mbstring, xml, ctype, json, bcmath, pdo_mysql
+          coverage: none
+
+      - name: Install Composer Dependencies
+        run: composer install --no-dev --optimize-autoloader --prefer-dist --no-interaction
+
+      - name: Copy .env
         run: cp .env.example .env
-      - name: install npm dependencies
-        run: npm ci
-      - name: run linter
-        run: npm run lint
-      - name: Set ssh key
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
+
+      - name: Generate Application Key
+        run: php artisan key:generate
+
+      - name: Run PHP CS Fixer
+        run: composer format-check
+
+      - name: Run Tests (optional)
+        run: php artisan test
+
       - name: Deploy to Server
-        if: ${{ success() }}
-        run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }} << EOF
-            cd apps
-            cd nextjs-folder-structure-example
-            git pull
-            npm ci
-            npm run build
-            pm2 restart nextjs-example-process
-          EOF
+        if: success()
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd ~/apps/guja-kupreishvili-movie-quotes-back
+            git pull origin main
+            composer install --no-dev --optimize-autoloader --no-interaction
+            php artisan migrate --force
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+            php artisan queue:restart
