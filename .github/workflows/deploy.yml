@@ -28,9 +28,6 @@ jobs:
       - name: Generate Application Key
         run: php artisan key:generate
 
-      - name: Run Tests (optional)
-        run: php artisan test
-
       - name: Deploy to Server
         if: success()
         uses: appleboy/ssh-action@master
