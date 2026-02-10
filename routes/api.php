@@ -3,12 +3,19 @@
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
-Route::controller(GoogleController::class)->group(function () {
+Route::controller(GoogleController::class)->group(function (): void {
 	Route::get('auth/google', 'redirectToGoogle')->name('redirect.google');
 	Route::get('auth/google/callback', 'handleGoogleCallback');
 });
 
 Route::post('register', [RegisterController::class, 'register']);
 Route::post('/login', [LoginController::class, 'login']);
+
+// Almost there! Just need to connect the frontend part before it's done
+// Route::controller(PasswordResetController::class)->group(function (): void {
+// 	Route::post('/forgot-password', 'forgotPassword');
+// 	Route::post('/reset-password', 'resetPassword');
+// });
