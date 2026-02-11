@@ -8,6 +8,7 @@ use App\Http\Resources\RegisterResource;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\App;
 
 class RegisterController extends Controller
 {

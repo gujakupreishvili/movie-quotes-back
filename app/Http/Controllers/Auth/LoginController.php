@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
-    public function login(LoginRequest $request): JsonResponse
+    public function login(LoginRequest $request , string $locale = "en"): JsonResponse
     {
+        App::setLocale($locale);
+
         $validated = $request->validated();
         $rememberMe = $validated['remember_me'] ?? false;
 
@@ -22,7 +25,7 @@ class LoginController extends Controller
             $rememberMe
         )) {
             throw ValidationException::withMessages([
-                'login' => ['The provided credentials are incorrect.'],
+                'login' => __("auth.failed"),
             ]);
         }
 
@@ -36,7 +39,7 @@ class LoginController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Login successful',
+            'message' => __("auth.successful"),
             'user' => $user,
             'token' => $token,
             'remember_me' => $rememberMe,
