@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
-	public function show(Request $request): JsonResponse
+	public function show(): JsonResponse
 	{
-		return response()->json($request->user());
+		return response()->json(request()->user() );
 	}
 
 	public function update(UserUpdateRequest $request): JsonResponse
