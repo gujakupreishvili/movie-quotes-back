@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\GenreController;
+use App\Http\Controllers\MovieController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,4 +27,14 @@ Route::middleware('setlocale')->group(function () {
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(UserController::class)->group(function (): void {
 	Route::get('/user', 'show');
 	Route::put('/update', 'update');
+});
+
+Route::middleware('setlocale')->controller(GenreController::class)->group(function (): void {
+	Route::post('genres', 'store')->name('genres.store');
+	Route::get('genres/{locale?}', 'index')->name('genres.index');
+});
+
+Route::middleware(['auth:sanctum', 'setlocale'])->controller(MovieController::class)->group(function (): void {
+	Route::post('movie', 'store')->name('movie.store');
+	Route::get('movie/{locale?}', 'index')->name('movie.index');
 });
