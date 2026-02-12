@@ -23,6 +23,7 @@ class MovieRequest extends FormRequest
 			'release_year'  => 'nullable|integer',
 			'genres'        => 'required|array',
 			'genres.*'      => 'exists:genres,id',
+			'poster'        => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
 		];
 	}
 
@@ -45,6 +46,10 @@ class MovieRequest extends FormRequest
 			'genres.required' => 'The movie genres are required.',
 			'genres.array'    => 'The genres must be an array.',
 			'genres.*.exists' => 'The selected genre does not exist.',
+
+			'poster.file'      => 'The poster must be a valid file.',
+			'poster.mimes'     => 'The poster must be a file of type: jpg, jpeg, png.',
+			'poster.max'       => 'The poster may not be greater than 2MB.',
 		];
 	}
 }

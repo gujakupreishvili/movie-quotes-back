@@ -14,8 +14,12 @@ class MovieController extends Controller
 		$data = $request->validated();
 		$data['user_id'] = $request->user()->id;
 		$movie = Movie::create($data);
+
 		if (isset($data['genres'])) {
 			$movie->genres()->sync($data['genres']);
+		}
+		if ($request->hasFile('poster')) {
+			$movie->addMedia($request->file('poster'))->toMediaCollection('posters');
 		}
 
 		return response()->json([
@@ -34,6 +38,35 @@ class MovieController extends Controller
 		return response()->json([
 			'success' => true,
 			'movies'  => MovieResource::collection($movies),
+		]);
+	}
+
+	public function destroy(int $id): JsonResponse
+	{
+		$movie = Movie::findOrFail($id);
+		$movie->delete();
+		return response()->json([
+			'success' => 'remove successfuly',
+		]);
+	}
+
+	public function update(MovieRequest $request, Movie $movie): JsonResponse
+	{
+		$data = $request->validated();
+
+		$movie->update($data);
+
+		if (isset($data['genres'])) {
+			$movie->genres()->sync($data['genres']);
+		}
+
+		if ($request->hasFile('poster')) {
+			$movie->clearMediaCollection('posters');
+			$movie->addMedia($request->file('poster'))->toMediaCollection('posters');
+		}
+		return response()->json([
+			'success' => true,
+			'movie'   => $movie->load('genres'),
 		]);
 	}
 }

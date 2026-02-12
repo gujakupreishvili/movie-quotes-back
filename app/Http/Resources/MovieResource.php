@@ -17,6 +17,7 @@ class MovieResource extends JsonResource
 			'director'     => $this->getTranslation('director', $locale),
 			'release_year' => $this->release_year,
 			'genres'       => GenreResource::collection($this->whenLoaded('genres')),
+            'poster_url'   => $this->getFirstMediaUrl('posters'),
 		];
 	}
 }
