@@ -25,4 +25,5 @@ return [
         'mimes' => 'Avatar must be jpeg, png, jpg or gif',
         'max' => 'Avatar size must not exceed 2MB',
     ],
+    'success' => 'User registered successfully',
 ];

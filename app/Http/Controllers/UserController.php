@@ -4,14 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UserUpdateRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
 	public function show(): JsonResponse
 	{
-		return response()->json(request()->user() );
+		return response()->json(request()->user());
 	}
 
 	public function update(UserUpdateRequest $request): JsonResponse
@@ -42,7 +41,7 @@ class UserController extends Controller
 		$user->save();
 
 		return response()->json([
-			'message' => 'change',
+			'message' => __('user.change'),
 			'user'    => $user,
 		]);
 	}

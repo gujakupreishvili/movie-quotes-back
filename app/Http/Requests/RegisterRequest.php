@@ -3,15 +3,9 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\App;
 
 class RegisterRequest extends FormRequest
 {
-	protected function prepareForValidation()
-	{
-		$locale = $this->route('locale', 'en');
-		App::setLocale($locale);
-	}
 
 	public function rules(): array
 	{

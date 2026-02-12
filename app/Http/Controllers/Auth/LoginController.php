@@ -5,16 +5,13 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
-    public function login(LoginRequest $request , string $locale = "en"): JsonResponse
+    public function login(LoginRequest $request): JsonResponse
     {
-        App::setLocale($locale);
-
         $validated = $request->validated();
         $rememberMe = $validated['remember_me'] ?? false;
 

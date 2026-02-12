@@ -7,11 +7,7 @@ use Illuminate\Validation\Rule;
 
 class UserUpdateRequest extends FormRequest
 {
-	/**
-	 * Get the validation rules that apply to the request.
-	 *
-	 * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-	 */
+
 	public function rules(): array
 	{
 		return [
@@ -44,7 +40,7 @@ class UserUpdateRequest extends FormRequest
 				'sometimes',
 				'image',
 				'mimes:jpg,jpeg,png,webp',
-				'max:2048', 
+				'max:2048',
 			],
 		];
 	}
@@ -52,21 +48,21 @@ class UserUpdateRequest extends FormRequest
 	public function messages(): array
 	{
 		return [
-			'name.string' => 'Name must be a string.',
-			'name.min'    => 'Name must be at least 3 characters.',
-			'name.max'    => 'Name must not be more than 15 characters.',
-			'name.regex'  => 'Name can only contain lowercase letters and numbers.',
-			'name.unique' => 'This name is already taken.',
+			'name.string' => __('user.name.string'),
+			'name.min'    => __('user.name.min'),
+			'name.max'    => __('user.name.max'),
+			'name.regex'  => __('user.name.regex'),
+			'name.unique' => __('user.name.regex'),
 
-			'email.string' => 'Email must be a string.',
-			'email.email'  => 'Please enter a valid email address.',
-			'email.max'    => 'Email must not be more than 255 characters.',
-			'email.unique' => 'This email is already taken.',
+			'email.string' => __('user.email.string'),
+			'email.email'  => __('user.email'),
+			'email.max'    => __('user.email.max'),
+			'email.unique' => __('user.email.unique'),
 
-			'password.string' => 'Password must be a string.',
-			'password.min'    => 'Password must be at least 8 characters.',
-			'password.max'    => 'Password must not be more than 15 characters.',
-			'password.regex'  => 'Password can only contain lowercase letters and numbers.',
+			'password.string' => __('user.password.string'),
+			'password.min'    => __('user.password.min'),
+			'password.max'    => __('user.password.max'),
+			'password.regex'  => __('user.password.regex'),
 		];
 	}
 }

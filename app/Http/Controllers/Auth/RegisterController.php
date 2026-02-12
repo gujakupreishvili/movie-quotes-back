@@ -29,7 +29,7 @@ class RegisterController extends Controller
 
 		return response()->json([
 			'status'  => 'success',
-			'message' => 'User registered successfully',
+			'message' => __('register.success'),
 			'user'    => new RegisterResource($user),
 		], 201);
 	}

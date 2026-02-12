@@ -1,6 +1,8 @@
 <?php
 
 return[
-	'failed'     => 'These credentials do not match our records.',
-	'successful' => 'login successful',
+	'failed'            => 'These credentials do not match our records.',
+	'successful'        => 'login successful',
+	'login.required'    => 'Email or name is required',
+	'password.required' => 'Password is required',
 ];
