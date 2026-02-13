@@ -18,4 +18,14 @@ class GenreRequest extends FormRequest
 			'name.*'   => 'required|string',
 		];
 	}
+
+	public function messages(): array
+	{
+		return [
+			'name.required'   => __('genre.name.required'),
+			'name.array'      => __('genre.name.array'),
+			'name.*.required' => __('genre.name.lang.required'),
+			'name.*.string'   => __('genre.name.lang.string'),
+		];
+	}
 }

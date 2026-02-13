@@ -29,27 +29,27 @@ class MovieRequest extends FormRequest
 
 	public function messages(): array
 	{
-		return [
-			'title.required'   => 'The movie title is required.',
-			'title.array'      => 'The movie title must be an array.',
-			'title.*.required' => 'The movie title for each language is required.',
-			'title.*.string'   => 'The movie title must be a string.',
+        return [
+			'title.required'   => __('movie.title.required'),
+			'title.array'      => __('movie.title.array'),
+			'title.*.required' => __('movie.title.lang.required'),
+			'title.*.string'   => __('movie.title.lang.string'),
 
-			'description.array'    => 'The description must be an array.',
-			'description.*.string' => 'The description must be a string.',
+			'description.array'    => __('movie.description.array'),
+			'description.*.string' => __('movie.description.lang.string'),
 
-			'director.array'    => 'The director must be an array.',
-			'director.*.string' => 'The director must be a string.',
+			'director.array'    => __('movie.director.array'),
+			'director.*.string' => __('movie.director.lang.string'),
 
-			'release_year.integer' => 'The release year must be an integer.',
+			'release_year.integer' => __('movie.release_year.integer'),
 
-			'genres.required' => 'The movie genres are required.',
-			'genres.array'    => 'The genres must be an array.',
-			'genres.*.exists' => 'The selected genre does not exist.',
+			'genres.required' => __('movie.genres.required'),
+			'genres.array'    => __('movie.genres.array'),
+			'genres.*.exists' => __('movie.genres.exists'),
 
-			'poster.file'      => 'The poster must be a valid file.',
-			'poster.mimes'     => 'The poster must be a file of type: jpg, jpeg, png.',
-			'poster.max'       => 'The poster may not be greater than 2MB.',
+			'poster.file'  => __('movie.poster.file'),
+			'poster.mimes' => __('movie.poster.mimes'),
+			'poster.max'   => __('movie.poster.max'),
 		];
 	}
 }

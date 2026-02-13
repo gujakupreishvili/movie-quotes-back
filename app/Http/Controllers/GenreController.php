@@ -14,7 +14,7 @@ class GenreController extends Controller
 		$data = $request->validated();
 		$genre = Genre::create($data);
 		return response()->json([
-			'success' => true,
+			'success' => __('genre.create'),
 			'genre'   => $genre,
 		]);
 	}
@@ -24,7 +24,7 @@ class GenreController extends Controller
 		$genres = Genre::all();
 
 		return response()->json([
-			'success' => true,
+			'success' => __('genre.get'),
 			'genres'  => GenreResource::collection($genres),
 		]);
 	}

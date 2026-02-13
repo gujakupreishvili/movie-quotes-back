@@ -23,7 +23,7 @@ class MovieController extends Controller
 		}
 
 		return response()->json([
-			'success' => true,
+			'success' => __('movie.create'),
 			'movie'   => $movie->load('genres'),
 		]);
 	}
@@ -36,7 +36,7 @@ class MovieController extends Controller
 					   ->get();
 
 		return response()->json([
-			'success' => true,
+			'success' => __('movie.get'),
 			'movies'  => MovieResource::collection($movies),
 		]);
 	}
@@ -46,7 +46,7 @@ class MovieController extends Controller
 		$movie = Movie::findOrFail($id);
 		$movie->delete();
 		return response()->json([
-			'success' => 'remove successfuly',
+			'success' => __('movie.remove'),
 		]);
 	}
 
@@ -65,7 +65,7 @@ class MovieController extends Controller
 			$movie->addMedia($request->file('poster'))->toMediaCollection('posters');
 		}
 		return response()->json([
-			'success' => true,
+			'success' => __('movie.update'),
 			'movie'   => $movie->load('genres'),
 		]);
 	}
