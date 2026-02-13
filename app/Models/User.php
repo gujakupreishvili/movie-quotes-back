@@ -49,7 +49,7 @@ class User extends Authenticatable
 		];
 	}
 
-	public function getAvatarAttribute($value)
+	public function getAvatarAttribute($value): string
 	{
 		return asset('storage/' . $value);
 	}
