@@ -23,8 +23,8 @@ class LoginRequest extends FormRequest
 	public function messages(): array
 	{
 		return [
-			'login.required'    => 'Email or name is required',
-			'password.required' => 'Password is required',
+			'login.required'    => __('auth.login.required'),
+			'password.required' => __('auth.password.required'),
 		];
 	}
 }

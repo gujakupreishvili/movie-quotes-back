@@ -7,34 +7,35 @@ use Illuminate\Foundation\Http\FormRequest;
 class RegisterRequest extends FormRequest
 {
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
-    public function rules(): array
-    {
-        return [
-            'name' => 'required|string|min:3|max:15|unique:users,name|regex:/^[a-z0-9]+$/',
-            'email' => 'required|email|max:255|unique:users,email',
-            'password' => 'required|string|min:8|max:15|regex:/^[a-z0-9]+$/|confirmed',
-        ];
-    }
+	public function rules(): array
+	{
+		return [
+			'name'     => 'required|string|min:3|max:15|unique:users,name|regex:/^[a-z0-9]+$/',
+			'email'    => 'required|email|max:255|unique:users,email',
+			'password' => 'required|string|min:8|max:15|regex:/^[a-z0-9]+$/|confirmed',
+			'avatar'   => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+		];
+	}
 
-    public function messages(): array
-    {
-        return [
-            'name.min' => 'Name must be at least 3 characters',
-            'name.max' => 'Name must not be more than 15 characters',
-            'name.unique' => 'This username is already taken',
-            'name.regex' => 'Username must contain only lowercase letters and numbers',
+	public function messages(): array
+	{
+		return [
+			'name.min'    => __('register.name.min'),
+			'name.max'    => __('register.name.max'),
+			'name.unique' => __('register.name.unique'),
+			'name.regex'  => __('register.name.regex'),
 
-            'email.email' => 'The email address is invalid',
-            'email.unique' => 'This email is already registered',
+			'email.email'  => __('register.email.email'),
+			'email.unique' => __('register.email.unique'),
 
-            'password.min' => 'Password must be at least 8 characters',
-            'password.max' => 'Password must not be more than 15 characters',
-            'password.regex' => 'Password must contain only lowercase letters and numbers',
-        ];
-    }
+			'password.min'       => __('register.password.min'),
+			'password.max'       => __('register.password.max'),
+			'password.regex'     => __('register.password.regex'),
+			'password.confirmed' => __('register.password.confirmed'),
+
+			'avatar.image' => __('register.avatar.image'),
+			'avatar.mimes' => __('register.avatar.mimes'),
+			'avatar.max'   => __('register.avatar.max'),
+		];
+	}
 }

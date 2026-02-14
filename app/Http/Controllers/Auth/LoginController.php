@@ -22,7 +22,7 @@ class LoginController extends Controller
             $rememberMe
         )) {
             throw ValidationException::withMessages([
-                'login' => ['The provided credentials are incorrect.'],
+                'login' => __("auth.failed"),
             ]);
         }
 
@@ -36,7 +36,7 @@ class LoginController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Login successful',
+            'message' => __("auth.successful"),
             'user' => $user,
             'token' => $token,
             'remember_me' => $rememberMe,
