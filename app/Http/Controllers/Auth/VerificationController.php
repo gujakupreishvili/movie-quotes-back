@@ -25,6 +25,6 @@ class VerificationController extends Controller
 			$user->markEmailAsVerified();
 		}
 
-		return redirect(env('FRONTEND_URL') . '?modal=login');
+		return redirect(env('FRONTEND_URL') . '?modal=isActivated');
 	}
 }

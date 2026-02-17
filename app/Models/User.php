@@ -28,6 +28,8 @@ class User extends Authenticatable implements MustVerifyEmail
 		'email',
 		'password',
 		'avatar',
+		'google_id',
+		'email_verified_at',
 	];
 
 	/**
@@ -55,7 +57,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
 	public function getAvatarAttribute($value): string
 	{
-		return asset('storage/' . $value);
+		if ($value && (str_starts_with($value, 'http://') || str_starts_with($value, 'https://'))) {
+			return $value;
+		}
+		return $value ? asset('storage/' . $value) : '';
 	}
 
 	public function movies(): HasMany
