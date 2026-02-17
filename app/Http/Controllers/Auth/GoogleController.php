@@ -55,6 +55,6 @@ class GoogleController extends Controller
 		Auth::login($user);
 		$token = $user->createToken('google-login')->plainTextToken;
 
-		return redirect(env('FRONTEND_URL') . '?token=' . $token);
+		return redirect(env('FRONTEND_URL') . '/news-feed?token=' . $token);
 	}
 }
