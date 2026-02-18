@@ -8,30 +8,39 @@ use Illuminate\Notifications\Notification;
 
 class ResetPasswordNotification extends Notification
 {
-    use Queueable;
+	use Queueable;
 
-    public string $token;
+	public string $token;
 
-    public function __construct(string $token)
-    {
-        $this->token = $token;
-    }
+	protected ?string $userLocale;
 
-    public function via(object $notifiable): array
-    {
-        return ['mail'];
-    }
+	public function __construct(string $token, ?string $locale = null)
+	{
+		$this->token = $token;
+		$this->userLocale = $locale;
+	}
 
-    public function toMail(object $notifiable): MailMessage
-    {
-        $resetUrl = env('FRONTEND_URL') . "?modal=reset&token=" . $this->token . '&email=' . urlencode($notifiable->email);
+	public function via(object $notifiable): array
+	{
+		return ['mail'];
+	}
 
-        return (new MailMessage)
-            ->subject('Reset Your Password')
-            ->view('emails.reset-password', [
-                'url' => $resetUrl,
-                'user' => $notifiable,
-                'token' => $this->token
-            ]);
-    }
+	public function toMail(object $notifiable): MailMessage
+	{
+		$localePrefix = $this->userLocale === 'ka' ? '/ka' : '';
+
+		$resetUrl = (config('app.frontend_url'))
+		 . $localePrefix
+		 . '?modal=reset&token='
+		 . $this->token
+		 . '&email=' . urlencode($notifiable->email);
+
+		return (new MailMessage)
+			->subject('Reset Your Password')
+			->view('emails.reset-password', [
+				'url'   => $resetUrl,
+				'user'  => $notifiable,
+				'token' => $this->token,
+			]);
+	}
 }

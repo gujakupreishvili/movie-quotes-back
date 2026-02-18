@@ -73,8 +73,8 @@ class User extends Authenticatable implements MustVerifyEmail
 		$this->notify(new VerifyEmailNotification($locale));
 	}
 
-	public function sendPasswordResetNotification($token): void
+	public function sendPasswordResetNotification($token , $locale = null): void
 	{
-		$this->notify(new ResetPasswordNotification($token));
+		$this->notify(new ResetPasswordNotification($token, $locale));
 	}
 }
