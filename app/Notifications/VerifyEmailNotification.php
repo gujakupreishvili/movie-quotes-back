@@ -13,6 +13,13 @@ class VerifyEmailNotification extends Notification
 {
 	use Queueable;
 
+	protected ?string $userLocale;
+
+	public function __construct(?string $locale = null)
+	{
+		$this->userLocale = $locale;
+	}
+
 	public function via(object $notifiable): array
 	{
 		return ['mail'];
@@ -22,11 +29,11 @@ class VerifyEmailNotification extends Notification
 	{
 		$verificationUrl = $this->verificationUrl($notifiable);
 		return (new MailMessage)
-		->subject('Verify Email Address')
-		->view('emails.verify-email', [
-			'url'  => $verificationUrl,
-			'user' => $notifiable,
-		]);
+			->subject('Verify Email Address')
+			->view('emails.verify-email', [
+				'url'  => $verificationUrl,
+				'user' => $notifiable,
+			]);
 	}
 
 	protected function verificationUrl(User $notifiable): string
@@ -35,8 +42,9 @@ class VerifyEmailNotification extends Notification
 			'verification.verify',
 			Carbon::now()->addMinutes(60),
 			[
-				'id'   => $notifiable->getKey(),
-				'hash' => sha1($notifiable->getEmailForVerification()),
+				'id'     => $notifiable->getKey(),
+				'hash'   => sha1($notifiable->getEmailForVerification()),
+				'locale' => $this->userLocale ?? 'en',
 			]
 		);
 	}

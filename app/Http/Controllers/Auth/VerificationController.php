@@ -12,19 +12,22 @@ class VerificationController extends Controller
 	public function verify(Request $request, $id, $hash): RedirectResponse
 	{
 		$user = User::findOrFail($id);
+		$locale = $request->query('locale');
+
+		$localePrefix = $locale === 'ka' ? '/ka' : '';
 
 		if (!$request->hasValidSignature()) {
-			return redirect(env('FRONTEND_URL') . '/login?error=link-expired');
+			return redirect((config('app.frontend_url')) . $localePrefix . '/login?error=link-expired');
 		}
 
 		if (!hash_equals($hash, sha1($user->getEmailForVerification()))) {
-			return redirect(env('FRONTEND_URL') . '/login?error=invalid-link');
+			return redirect((config('app.frontend_url')) . $localePrefix . '/login?error=invalid-link');
 		}
 
 		if (!$user->hasVerifiedEmail()) {
 			$user->markEmailAsVerified();
 		}
 
-		return redirect(env('FRONTEND_URL') . '?modal=isActivated');
+		return redirect((config('app.frontend_url')) . $localePrefix . '?modal=isActivated');
 	}
 }

@@ -19,7 +19,7 @@ Route::middleware('setlocale')->group(function () {
 });
 
 Route::controller(PasswordResetController::class)->group(function (): void {
-	Route::post('/forgot-password', 'forgotPassword');
+	Route::post('/forgot-password/{locale?}', 'forgotPassword');
 	Route::post('/reset-password', 'resetPassword');
 });
 

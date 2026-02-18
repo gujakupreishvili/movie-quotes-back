@@ -123,5 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
     'available_locales' => ['en', 'ka'],
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
 
 ];

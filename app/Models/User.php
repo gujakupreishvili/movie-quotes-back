@@ -68,9 +68,9 @@ class User extends Authenticatable implements MustVerifyEmail
 		return $this->hasMany(Movie::class);
 	}
 
-	public function sendEmailVerificationNotification(): void
+	public function sendEmailVerificationNotification($locale = null): void
 	{
-		$this->notify(new VerifyEmailNotification());
+		$this->notify(new VerifyEmailNotification($locale));
 	}
 
 	public function sendPasswordResetNotification($token): void
