@@ -8,11 +8,10 @@ use App\Http\Resources\RegisterResource;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\App;
 
 class RegisterController extends Controller
 {
-	public function register(RegisterRequest $request): JsonResponse
+	public function register(RegisterRequest $request, $locale = null): JsonResponse
 	{
 		$data = $request->validated();
 
@@ -26,6 +25,7 @@ class RegisterController extends Controller
 		$user = User::create($data);
 
 		event(new Registered($user));
+		$user->sendEmailVerificationNotification($locale);
 
 		return response()->json([
 			'status'  => 'success',

@@ -13,11 +13,19 @@ use Pest\Support\Str;
 
 class PasswordResetController extends Controller
 {
-	public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
+	public function forgotPassword(ForgotPasswordRequest $request, $locale = null): JsonResponse
 	{
+		$email = $request->input('email');
+
+		$locale = $locale ?? 'en';
+
 		$status = Password::sendResetLink(
-			$request->only('email')
+			['email' => $email],
+			function ($user, string $token) use ($locale): void {
+				$user->sendPasswordResetNotification($token, $locale);
+			}
 		);
+
 		return $status === Password::RESET_LINK_SENT
 		   ? response()->json(['status' => __($status)], 200)
 		   : response()->json(['email' => __($status)], 400);
