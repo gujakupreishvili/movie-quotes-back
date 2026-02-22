@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Resources\RegisterResource;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 
 class RegisterController extends Controller
@@ -24,7 +23,6 @@ class RegisterController extends Controller
 
 		$user = User::create($data);
 
-		event(new Registered($user));
 		$user->sendEmailVerificationNotification($locale);
 
 		return response()->json([

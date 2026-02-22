@@ -3,7 +3,6 @@
 namespace App\Notifications;
 
 use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -38,7 +37,7 @@ class VerifyEmailNotification extends Notification
 
 	protected function verificationUrl(User $notifiable): string
 	{
-		return URL::temporarySignedRoute(
+		return URL::signedRoute(
 			'verification.verify',
 			[
 				'id'     => $notifiable->getKey(),
