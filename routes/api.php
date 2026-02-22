@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\MovieController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,4 +39,9 @@ Route::middleware(['auth:sanctum', 'setlocale'])->controller(MovieController::cl
 	Route::get('movie/{locale?}', 'index')->name('movie.index');
 	Route::delete('movie/{movie}/{locale?}', 'destroy')->name('movie.destroy');
 	Route::put('movie/{movie}/{locale?}', 'update')->name('movie.update');
+});
+
+Route::middleware(['auth:sanctum', 'setlocale'])->controller(QuoteController::class)->group(function (): void {
+    Route::post('quote/{locale?}', 'store')->name('quote.store');
+
 });

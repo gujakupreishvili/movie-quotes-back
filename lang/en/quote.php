@@ -1,0 +1,12 @@
+<?php
+
+return  [
+	'quote.en.required'    => 'Quote in English is required',
+	'quote.ka.required'    => 'Quote in Georgian is required',
+	'movie_id.required'    => 'Movie is required',
+	'movie_id.exists'      => 'Selected movie does not exist',
+	'quote_image.required' => 'Image is required',
+	'quote_image.image'    => 'File must be an image',
+	'quote_image.mimes'    => 'Image must be jpeg, png, jpg or gif',
+	'quote_image.max'      => 'Image size must not exceed 2MB',
+];
