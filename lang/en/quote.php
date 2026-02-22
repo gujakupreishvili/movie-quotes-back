@@ -9,4 +9,6 @@ return  [
 	'quote_image.image'    => 'File must be an image',
 	'quote_image.mimes'    => 'Image must be jpeg, png, jpg or gif',
 	'quote_image.max'      => 'Image size must not exceed 2MB',
+	'create'               => 'Quote created successfully',
+	'get'                  => 'Quotes retrieved successfully',
 ];

@@ -43,5 +43,6 @@ Route::middleware(['auth:sanctum', 'setlocale'])->controller(MovieController::cl
 
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(QuoteController::class)->group(function (): void {
     Route::post('quote/{locale?}', 'store')->name('quote.store');
+    Route::get('quote/{locale?}', 'index')->name('quote.index');
 
 });

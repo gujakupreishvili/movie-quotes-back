@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\QuoteRequest;
+use App\Http\Resources\QuoteResource;
 use App\Models\Quote;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 class QuoteController extends Controller
 {
-	public function store(QuoteRequest $request)
+	public function store(QuoteRequest $request): JsonResponse
 	{
 		$data = $request->validated();
 		$data['user_id'] = $request->user()->id;
@@ -22,8 +24,14 @@ class QuoteController extends Controller
 		]);
 	}
 
-	public function index()
+	public function index(): JsonResponse
 	{
+		$quotes = Quote::with(['media', 'user'])->latest()->get();
+
+		return response()->json([
+			'success' => __('quote.get'),
+			'quotes'  => QuoteResource::collection($quotes),
+		]);
 	}
 
 	public function show()
