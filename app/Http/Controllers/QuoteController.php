@@ -26,7 +26,12 @@ class QuoteController extends Controller
 
 	public function index(): JsonResponse
 	{
-		$quotes = Quote::with(['media', 'user'])->latest()->get();
+		$quotes = Quote::with(['media', 'user', 'likes'])
+			->withCount(['likes as likes_count' => function ($query) {
+				$query->whereNull('deleted_at');
+			}])
+			->latest()
+			->get();
 
 		return response()->json([
 			'success' => __('quote.get'),
@@ -36,7 +41,11 @@ class QuoteController extends Controller
 
 	public function show(int $id): JsonResponse
 	{
-		$quote = Quote::with(['media', 'user'])->findOrFail($id);
+		$quote = Quote::with(['media', 'user', 'likes'])
+		->withCount(['likes as likes_count' => function ($query) {
+			$query->whereNull('deleted_at');
+		}])
+		->findOrFail($id);
 
 		if ($quote->user_id !== auth()->id()) {
 			return response()->json([
@@ -72,18 +81,40 @@ class QuoteController extends Controller
 
 	public function destroy(int $id): JsonResponse
 	{
-        $quote = Quote::findOrFail($id);
+		$quote = Quote::findOrFail($id);
 
-        if ($quote->user_id !== auth()->id()) {
-            return response()->json([
-                'error' => 'Unauthorized',
-            ], 403);
-        }
+		if ($quote->user_id !== auth()->id()) {
+			return response()->json([
+				'error' => 'Unauthorized',
+			], 403);
+		}
 
-        $quote->delete();
+		$quote->delete();
 
-        return response()->json([
-            'success' => __('quote.remove'),
-        ]);
+		return response()->json([
+			'success' => __('quote.remove'),
+		]);
+	}
+
+	public function like(int $id)
+	{
+		$quote = Quote::findOrFail($id);
+		$userId = auth()->id();
+
+		$like = $quote->likes()
+		->withTrashed()
+		->where('user_id', $userId)
+		->first();
+
+		if (!$like) {
+			$quote->likes()->create(['user_id' => $userId]);
+		} elseif ($like->trashed()) {
+			$like->restore();
+		} else {
+			$like->delete();
+		}
+		return response()->json([
+			'likes_count' => $quote->likes()->whereNull('deleted_at')->count(),
+		]);
 	}
 }
