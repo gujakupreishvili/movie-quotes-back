@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class QuoteRequest extends FormRequest
 {
@@ -16,7 +17,12 @@ class QuoteRequest extends FormRequest
 		return [
 			'quote.en'       => 'required|string',
 			'quote.ka'       => 'required|string',
-			'movie_id'       => 'required|exists:movies,id',
+			'movie_id'       => [
+				'required',
+				'exists:movies,id',
+				Rule::exists('movies', 'id')
+					->where('user_id', auth()->id()),
+			],
 			'quote_image'    => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
 		];
 	}
