@@ -10,8 +10,6 @@ use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-
-
 Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'])->middleware('signed')->name('verification.verify');
 
 Route::middleware('setlocale')->group(function () {
@@ -42,7 +40,9 @@ Route::middleware(['auth:sanctum', 'setlocale'])->controller(MovieController::cl
 });
 
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(QuoteController::class)->group(function (): void {
-    Route::post('quote/{locale?}', 'store')->name('quote.store');
-    Route::get('quote/{locale?}', 'index')->name('quote.index');
-
+	Route::post('quote/{locale?}', 'store')->name('quote.store');
+	Route::get('quotes/{locale?}', 'index')->name('quote.index');
+	Route::get('quote/{id}/{locale?}', 'show')->name('quote.show');
+    Route::put('quote/{quote}/{locale?}', 'update')->name('quote.update');
+    Route::delete('quote/{quote}/{locale?}', 'destroy')->name('quote.destroy');
 });

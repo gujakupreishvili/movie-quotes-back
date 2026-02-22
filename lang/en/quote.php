@@ -11,4 +11,6 @@ return  [
 	'quote_image.max'      => 'Image size must not exceed 2MB',
 	'create'               => 'Quote created successfully',
 	'get'                  => 'Quotes retrieved successfully',
+	'remove'               => 'Quote deleted successfully',
+	'update'               => 'Quote updated successfully',
 ];

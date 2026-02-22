@@ -34,15 +34,56 @@ class QuoteController extends Controller
 		]);
 	}
 
-	public function show()
+	public function show(int $id): JsonResponse
 	{
+		$quote = Quote::with(['media', 'user'])->findOrFail($id);
+
+		if ($quote->user_id !== auth()->id()) {
+			return response()->json([
+				'error' => 'Unauthorized',
+			], 403);
+		}
+
+		return response()->json([
+			'success' => __('quote.get'),
+			'quote'   => new QuoteResource($quote),
+		]);
 	}
 
-	public function update()
+	public function update(QuoteRequest $request, Quote $quote): JsonResponse
 	{
+		$data = $request->validated();
+
+		if ($quote->user_id !== auth()->id()) {
+			return response()->json([
+				'error' => 'Unauthorized',
+			], 403);
+		}
+		$quote->update($data);
+		if ($request->hasFile('quote_image')) {
+			$quote->clearMediaCollection('quote_images');
+			$quote->addMedia($request->file('quote_image'))->toMediaCollection('quote_images');
+		}
+		return response()->json([
+			'success' => __('quote.update'),
+			'quote'   => $quote,
+		]);
 	}
 
-	public function destroy()
+	public function destroy(int $id): JsonResponse
 	{
+        $quote = Quote::findOrFail($id);
+
+        if ($quote->user_id !== auth()->id()) {
+            return response()->json([
+                'error' => 'Unauthorized',
+            ], 403);
+        }
+
+        $quote->delete();
+
+        return response()->json([
+            'success' => __('quote.remove'),
+        ]);
 	}
 }
