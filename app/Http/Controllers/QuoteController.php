@@ -8,6 +8,8 @@ use App\Http\Requests\CommentRequest;
 use App\Http\Requests\QuoteRequest;
 use App\Http\Resources\QuoteResource;
 use App\Models\Quote;
+use App\Notifications\QuoteCommentedNotification;
+use App\Notifications\QuoteLikedNotification;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 class QuoteController extends Controller
@@ -126,6 +128,7 @@ class QuoteController extends Controller
 
 		if ($isNewLike && $quote->user_id !== $userId) {
 			{
+				$quote->user->notify(new QuoteLikedNotification($quote, $user));
 				event(new QuoteLiked($quote->user_id, [
 					'message'  => $user->name . ' liked your quote',
 					'user'     => [
@@ -144,7 +147,7 @@ class QuoteController extends Controller
 	public function storeComment(CommentRequest $request, int $id): JsonResponse
 	{
 		$quote = Quote::findOrFail($id);
-        $user = auth()->user();
+		$user = auth()->user();
 
 		$comment = $quote->comments()->create([
 			'user_id' => auth()->id(),
@@ -152,14 +155,15 @@ class QuoteController extends Controller
 		]);
 
 		if ($quote->user_id !== auth()->id()) {
+			$quote->user->notify(new QuoteCommentedNotification($quote, $user));
 			event(new QuoteCommented($quote->user_id, [
 				'message'  => $user->name . ' commented on your quote',
 				'user'     => [
 					'name'   => $user->name,
 					'avatar' => $user->avatar,
 				],
-                'quote_id' => $quote->id,
-                'comment'  => $comment->content,
+				'quote_id' => $quote->id,
+				'comment'  => $comment->content,
 			]));
 		}
 
