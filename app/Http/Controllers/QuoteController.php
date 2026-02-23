@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\QuoteCommented;
 use App\Events\QuoteLiked;
 use App\Http\Requests\CommentRequest;
 use App\Http\Requests\QuoteRequest;
@@ -104,7 +105,7 @@ class QuoteController extends Controller
 	{
 		$quote = Quote::findOrFail($id);
 		$userId = auth()->id();
-        $user = auth()->user();
+		$user = auth()->user();
 
 		$like = $quote->likes()
 		->withTrashed()
@@ -123,18 +124,18 @@ class QuoteController extends Controller
 			$like->delete();
 		}
 
-        if ($isNewLike && $quote->user_id !== $userId) {
-             {
-                event(new QuoteLiked($quote->user_id, [
-                    'message'  => $user->name . ' liked your quote',
-                    'user'     => [
-                        'name'   => $user->name,
-                        'avatar' => $user->avatar,
-                    ],
-                    'quote_id' => $quote->id,
-                ]));
-            }
-        }
+		if ($isNewLike && $quote->user_id !== $userId) {
+			{
+				event(new QuoteLiked($quote->user_id, [
+					'message'  => $user->name . ' liked your quote',
+					'user'     => [
+						'name'   => $user->name,
+						'avatar' => $user->avatar,
+					],
+					'quote_id' => $quote->id,
+				]));
+			}
+		}
 		return response()->json([
 			'likes_count' => $quote->likes()->whereNull('deleted_at')->count(),
 		]);
@@ -143,13 +144,24 @@ class QuoteController extends Controller
 	public function storeComment(CommentRequest $request, int $id): JsonResponse
 	{
 		$quote = Quote::findOrFail($id);
+        $user = auth()->user();
 
 		$comment = $quote->comments()->create([
 			'user_id' => auth()->id(),
 			'content' => $request->validated()['content'],
 		]);
 
-		$comment->load('user');
+		if ($quote->user_id !== auth()->id()) {
+			event(new QuoteCommented($quote->user_id, [
+				'message'  => $user->name . ' commented on your quote',
+				'user'     => [
+					'name'   => $user->name,
+					'avatar' => $user->avatar,
+				],
+                'quote_id' => $quote->id,
+                'comment'  => $comment->content,
+			]));
+		}
 
 		return response()->json([
 			'success' => __('quote.comment_create'),
