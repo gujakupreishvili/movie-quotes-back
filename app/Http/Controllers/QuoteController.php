@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CommentRequest;
 use App\Http\Requests\QuoteRequest;
 use App\Http\Resources\QuoteResource;
 use App\Models\Quote;
@@ -26,10 +27,12 @@ class QuoteController extends Controller
 
 	public function index(): JsonResponse
 	{
-		$quotes = Quote::with(['media', 'user', 'likes'])
+		$quotes = Quote::with(['media', 'user', 'likes', 'comments.user'])
 			->withCount(['likes as likes_count' => function ($query) {
 				$query->whereNull('deleted_at');
-			}])
+			},
+				'comments as comments_count',
+			])
 			->latest()
 			->get();
 
@@ -96,7 +99,7 @@ class QuoteController extends Controller
 		]);
 	}
 
-	public function like(int $id)
+	public function like(int $id): JsonResponse
 	{
 		$quote = Quote::findOrFail($id);
 		$userId = auth()->id();
@@ -115,6 +118,21 @@ class QuoteController extends Controller
 		}
 		return response()->json([
 			'likes_count' => $quote->likes()->whereNull('deleted_at')->count(),
+		]);
+	}
+	public function storeComment(CommentRequest $request, int $id): JsonResponse
+	{
+		$quote = Quote::findOrFail($id);
+
+		$comment = $quote->comments()->create([
+			'user_id' => auth()->id(),
+			'content' => $request->validated()['content'],
+		]);
+
+		$comment->load('user');
+
+		return response()->json([
+          'success' => __('quote.comment_create'),
 		]);
 	}
 }

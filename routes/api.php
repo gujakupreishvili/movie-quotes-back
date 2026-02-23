@@ -43,7 +43,8 @@ Route::middleware(['auth:sanctum', 'setlocale'])->controller(QuoteController::cl
 	Route::post('quote/{locale?}', 'store')->name('quote.store');
 	Route::get('quotes/{locale?}', 'index')->name('quote.index');
 	Route::get('quote/{id}/{locale?}', 'show')->name('quote.show');
-    Route::put('quote/{quote}/{locale?}', 'update')->name('quote.update');
-    Route::delete('quote/{quote}/{locale?}', 'destroy')->name('quote.destroy');
-    Route::post('quote/{quote}/like/{locale?}', 'like')->name('quote.like');
+	Route::put('quote/{quote}/{locale?}', 'update')->name('quote.update');
+	Route::delete('quote/{quote}/{locale?}', 'destroy')->name('quote.destroy');
+	Route::post('quote/{quote}/like/{locale?}', 'like')->name('quote.like');
+	Route::post('quote/{quote}/comment/{locale?}', 'storeComment')->name('quote.comment');
 });

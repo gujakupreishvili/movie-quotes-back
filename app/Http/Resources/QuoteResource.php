@@ -22,8 +22,19 @@ class QuoteResource extends JsonResource
 			'image'       => $this->getFirstMediaUrl('quote_images'),
 			'likes_count' => $this->likes_count ?? 0,
 			'author'      => [
-				'name'   => $this->user->name,
-				'avatar' => $this->user->avatar,
+				'name'           => $this->user->name,
+				'avatar'         => $this->user->avatar,
+				'comments_count' => $this->comments_count ?? 0,
+				'comments'       => $this->comments->map(function ($comment) {
+					return [
+						'id'      => $comment->id,
+						'content' => $comment->content,
+						'user'    => [
+							'name'   => $comment->user->name,
+							'avatar' => $comment->user->avatar,
+						],
+					];
+				}),
 			],
 		];
 	}
