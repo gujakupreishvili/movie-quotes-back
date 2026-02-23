@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Comment;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -25,7 +26,7 @@ class QuoteResource extends JsonResource
 				'name'           => $this->user->name,
 				'avatar'         => $this->user->avatar,
 				'comments_count' => $this->comments_count ?? 0,
-				'comments'       => $this->comments->map(function ($comment) {
+				'comments'       => $this->comments->map(function (Comment $comment) {
 					return [
 						'id'      => $comment->id,
 						'content' => $comment->content,
