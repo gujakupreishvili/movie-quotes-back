@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\QuoteLiked;
 use App\Http\Requests\CommentRequest;
 use App\Http\Requests\QuoteRequest;
 use App\Http\Resources\QuoteResource;
@@ -103,23 +104,42 @@ class QuoteController extends Controller
 	{
 		$quote = Quote::findOrFail($id);
 		$userId = auth()->id();
+        $user = auth()->user();
 
 		$like = $quote->likes()
 		->withTrashed()
 		->where('user_id', $userId)
 		->first();
 
+		$isNewLike = false;
+
 		if (!$like) {
 			$quote->likes()->create(['user_id' => $userId]);
+			$isNewLike = true;
 		} elseif ($like->trashed()) {
 			$like->restore();
+			$isNewLike = true;
 		} else {
 			$like->delete();
 		}
+
+        if ($isNewLike && $quote->user_id !== $userId) {
+             {
+                event(new QuoteLiked($quote->user_id, [
+                    'message'  => $user->name . ' liked your quote',
+                    'user'     => [
+                        'name'   => $user->name,
+                        'avatar' => $user->avatar,
+                    ],
+                    'quote_id' => $quote->id,
+                ]));
+            }
+        }
 		return response()->json([
 			'likes_count' => $quote->likes()->whereNull('deleted_at')->count(),
 		]);
 	}
+
 	public function storeComment(CommentRequest $request, int $id): JsonResponse
 	{
 		$quote = Quote::findOrFail($id);
@@ -132,7 +152,7 @@ class QuoteController extends Controller
 		$comment->load('user');
 
 		return response()->json([
-          'success' => __('quote.comment_create'),
+			'success' => __('quote.comment_create'),
 		]);
 	}
 }
