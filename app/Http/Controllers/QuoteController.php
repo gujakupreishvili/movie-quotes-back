@@ -10,6 +10,7 @@ use App\Http\Resources\QuoteResource;
 use App\Models\Quote;
 use App\Notifications\QuoteCommentedNotification;
 use App\Notifications\QuoteLikedNotification;
+use Illuminate\Database\Eloquent\Builder;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 class QuoteController extends Controller
@@ -32,7 +33,7 @@ class QuoteController extends Controller
 	public function index(): JsonResponse
 	{
 		$quotes = Quote::with(['media', 'user', 'likes', 'comments.user'])
-			->withCount(['likes as likes_count' => function ($query) {
+			->withCount(['likes as likes_count' => function (Builder $query) {
 				$query->whereNull('deleted_at');
 			},
 				'comments as comments_count',
@@ -49,7 +50,7 @@ class QuoteController extends Controller
 	public function show(int $id): JsonResponse
 	{
 		$quote = Quote::with(['media', 'user', 'likes'])
-		->withCount(['likes as likes_count' => function ($query) {
+		->withCount(['likes as likes_count' => function (Builder $query) {
 			$query->whereNull('deleted_at');
 		}])
 		->findOrFail($id);
