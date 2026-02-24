@@ -26,7 +26,7 @@ class QuoteLikedNotification extends Notification
 	{
 		return [
 			'type'     => 'like',
-			'message'  => $this->user->name . ' liked your quote',
+			'message'  => $this->user->name . __("quote.like_notification"),
 			'user'     => [
 				'name'   => $this->user->name,
 				'avatar' => $this->user->avatar,
