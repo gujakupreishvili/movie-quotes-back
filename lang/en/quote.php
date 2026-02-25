@@ -13,4 +13,12 @@ return  [
 	'get'                  => 'Quotes retrieved successfully',
 	'remove'               => 'Quote deleted successfully',
 	'update'               => 'Quote updated successfully',
+	'content'              => [
+		'required' => 'Comment is required',
+		'string'   => 'Comment must be a string',
+		'max'      => 'Comment must not exceed 1000 characters',
+	],
+	'comment_create'            => 'Comment added successfully',
+	'comment_notification'      => 'commented on your quote',
+	'quote_like_notification' => 'liked your quote',
 ];

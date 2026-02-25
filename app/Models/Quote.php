@@ -4,29 +4,40 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Translatable\HasTranslations;
 
 class Quote extends Model implements HasMedia
 {
-    use InteractsWithMedia, HasTranslations;
+	use InteractsWithMedia, HasTranslations;
 
-    protected $fillable = [
-        'quote',
-        'user_id',
-        'movie_id',
-    ];
+	protected $fillable = [
+		'quote',
+		'user_id',
+		'movie_id',
+	];
 
-    public $translatable = ["quote"];
+	public $translatable = ['quote'];
 
-    public function user(): BelongsTo
+	public function user(): BelongsTo
+	{
+		return $this->belongsTo(User::class);
+	}
+
+	public function movie(): BelongsTo
+	{
+		return $this->belongsTo(Movie::class);
+	}
+
+	public function likes(): HasMany
+	{
+		return $this->hasMany(Like::class);
+	}
+    
+    public function comments(): HasMany
     {
-        return $this->belongsTo(User::class);
-    }
-
-    public function movie(): BelongsTo
-    {
-        return $this->belongsTo(Movie::class);
+        return $this->hasMany(Comment::class);
     }
 }
