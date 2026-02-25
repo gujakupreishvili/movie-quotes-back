@@ -25,7 +25,7 @@ class QuoteCommentedNotification extends Notification
     {
         return [
             'type'     => 'comment',
-            'message'  => $this->user->name . ' commented on your quote',
+            'message'  => $this->user->name . __("quote.comment_notification"),
             'user'     => [
                 'name'   => $this->user->name,
                 'avatar' => $this->user->avatar,
