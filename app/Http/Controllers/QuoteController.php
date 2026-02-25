@@ -32,7 +32,7 @@ class QuoteController extends Controller
 
 	public function index(): JsonResponse
 	{
-		$quotes = Quote::with(['media', 'user', 'likes', 'comments.user'])
+		$quotes = Quote::with(['media', 'user', 'likes', 'comments.user' , 'movie'])
 			->withCount(['likes as likes_count' => function (Builder $query) {
 				$query->whereNull('deleted_at');
 			},
