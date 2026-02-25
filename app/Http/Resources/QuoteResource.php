@@ -25,18 +25,18 @@ class QuoteResource extends JsonResource
 			'author'      => [
 				'name'           => $this->user->name,
 				'avatar'         => $this->user->avatar,
-				'comments_count' => $this->comments_count ?? 0,
-				'comments'       => $this->comments->map(function (Comment $comment) {
-					return [
-						'id'      => $comment->id,
-						'content' => $comment->content,
-						'user'    => [
-							'name'   => $comment->user->name,
-							'avatar' => $comment->user->avatar,
-						],
-					];
-				}),
 			],
+			'comments_count' => $this->comments_count ?? 0,
+			'comments'       => $this->comments->map(function (Comment $comment) {
+				return [
+					'id'      => $comment->id,
+					'content' => $comment->content,
+					'user'    => [
+						'name'   => $comment->user->name,
+						'avatar' => $comment->user->avatar,
+					],
+				];
+			}),
 		];
 	}
 }
