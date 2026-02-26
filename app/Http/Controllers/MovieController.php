@@ -41,6 +41,24 @@ class MovieController extends Controller
 		]);
 	}
 
+public function show(int $id): JsonResponse
+{
+    $movie = Movie::with([
+        'genres',
+        'quotes',
+    ])->findOrFail($id);
+
+    if ($movie->user_id !== auth()->id()) {
+        return response()->json([
+            'message' => __('movie.unauthorized')
+        ], 403);
+    }
+
+    return response()->json([
+        'success' => __('movie.get'),
+        'movie'   => new MovieResource($movie),
+    ]);
+}
 	public function destroy(int $id): JsonResponse
 	{
 		$movie = Movie::findOrFail($id);

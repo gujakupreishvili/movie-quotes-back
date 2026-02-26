@@ -36,6 +36,7 @@ Route::middleware('setlocale')->controller(GenreController::class)->group(functi
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(MovieController::class)->group(function (): void {
 	Route::post('movie/{locale?}', 'store')->name('movie.store');
 	Route::get('movie/{locale?}', 'index')->name('movie.index');
+    Route::get('movie/{id}/{locale?}', 'show')->name('movie.show');
 	Route::delete('movie/{movie}/{locale?}', 'destroy')->name('movie.destroy');
 	Route::put('movie/{movie}/{locale?}', 'update')->name('movie.update');
 });
