@@ -25,7 +25,7 @@ Route::middleware('setlocale')->controller(PasswordResetController::class)->grou
 
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(UserController::class)->group(function (): void {
 	Route::get('/user', 'show');
-	Route::put('/update', 'update');
+	Route::put('/update/{locale?}', 'update');
 });
 
 Route::middleware('setlocale')->controller(GenreController::class)->group(function (): void {
