@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\MovieRequest;
 use App\Http\Resources\MovieResource;
 use App\Models\Movie;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 
 class MovieController extends Controller
@@ -45,7 +46,9 @@ public function show(int $id): JsonResponse
 {
     $movie = Movie::with([
         'genres',
-        'quotes',
+        'quotes' => function (Builder $query): void {
+        $query->withCount(['likes', 'comments']);
+    },
     ])->findOrFail($id);
 
     if ($movie->user_id !== auth()->id()) {
