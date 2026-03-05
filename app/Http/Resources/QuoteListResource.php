@@ -21,6 +21,8 @@ class QuoteListResource extends JsonResource
 			'image'          => $this->getFirstMediaUrl('quote_images'),
 			'likes_count'    => $this->likes_count ?? 0,
 			'comments_count' => $this->comments_count ?? 0,
+            'is_liked' => $this->likes->where('user_id', auth()->id())->whereNull('deleted_at')->isNotEmpty(),
+
 		];
 	}
 }
