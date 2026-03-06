@@ -37,6 +37,9 @@ class QuoteResource extends JsonResource
 					],
 				];
 			}),
+			'movie_id'    => $this->movie_id,
+			'movie_title' => $this->whenLoaded('movie', fn (): string => $this->movie->getTranslation('title', $locale)),
+			'release_year'  => $this->whenLoaded('movie', fn (): int  => $this->movie->release_year),
 		];
 	}
 }
