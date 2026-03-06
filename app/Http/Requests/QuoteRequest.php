@@ -23,7 +23,7 @@ class QuoteRequest extends FormRequest
 				Rule::exists('movies', 'id')
 					->where('user_id', auth()->id()),
 			],
-			'quote_image'    => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+			'quote_image'    => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
 		];
 	}
 
