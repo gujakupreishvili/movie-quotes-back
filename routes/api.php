@@ -9,6 +9,7 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'])->middleware('signed')->name('verification.verify');
@@ -52,7 +53,8 @@ Route::middleware(['auth:sanctum', 'setlocale'])->controller(QuoteController::cl
 });
 
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(NotificationController::class)->group(function (): void {
-	Route::get('notifications/', 'index')->name('notification.index');
+	Route::get('notifications/{locale?}', 'index')->name('notification.index');
 	Route::post('notifications/{id}/read', 'markAsRead')->name('notification.read');
 	Route::post('notifications/read-all', 'markAllAsRead')->name('notification.read.all');
 });
+Broadcast::routes(['middleware' => ['auth:sanctum']]);
