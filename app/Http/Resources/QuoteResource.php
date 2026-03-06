@@ -22,6 +22,7 @@ class QuoteResource extends JsonResource
 			'movie_id'    => $this->movie_id,
 			'image'       => $this->getFirstMediaUrl('quote_images'),
 			'likes_count' => $this->likes_count ?? 0,
+            'is_liked' => $this->likes->where('user_id', auth()->id())->whereNull('deleted_at')->isNotEmpty(),
 			'author'      => [
 				'name'           => $this->user->name,
 				'avatar'         => $this->user->avatar,
