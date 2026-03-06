@@ -24,14 +24,17 @@ class QuoteLikedNotification extends Notification
 
 	public function toArray(object $notifiable): array
 	{
-		return [
-			'type'     => 'like',
-			'message'  => $this->user->name . __("quote.like_notification"),
-			'user'     => [
-				'name'   => $this->user->name,
-				'avatar' => $this->user->avatar,
-			],
-			'quote_id' => $this->quote->id,
-		];
+        return [
+            'type'    => 'like',
+            'message' => [
+                'en' =>  trans('quote.quote_like_notification', [], 'en'),
+                'ka' =>  trans('quote.quote_like_notification', [], 'ka'),
+            ],
+            'user'     => [
+                'name'   => $this->user->name,
+                'avatar' => $this->user->avatar,
+            ],
+            'quote_id' => $this->quote->id,
+        ];
 	}
 }

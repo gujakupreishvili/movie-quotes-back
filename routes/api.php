@@ -10,6 +10,7 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'])->middleware('signed')->name('verification.verify');
@@ -38,6 +39,7 @@ Route::middleware('setlocale')->controller(GenreController::class)->group(functi
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(MovieController::class)->group(function (): void {
 	Route::post('movie/{locale?}', 'store')->name('movie.store');
 	Route::get('movie/{locale?}', 'index')->name('movie.index');
+    Route::get('movie/{id}/{locale?}', 'show')->name('movie.show');
 	Route::delete('movie/{movie}/{locale?}', 'destroy')->name('movie.destroy');
 	Route::put('movie/{movie}/{locale?}', 'update')->name('movie.update');
 });
@@ -53,7 +55,8 @@ Route::middleware(['auth:sanctum', 'setlocale'])->controller(QuoteController::cl
 });
 
 Route::middleware(['auth:sanctum', 'setlocale'])->controller(NotificationController::class)->group(function (): void {
-	Route::get('notifications/', 'index')->name('notification.index');
+	Route::get('notifications/{locale?}', 'index')->name('notification.index');
 	Route::post('notifications/{id}/read', 'markAsRead')->name('notification.read');
 	Route::post('notifications/read-all', 'markAllAsRead')->name('notification.read.all');
 });
+Broadcast::routes(['middleware' => ['auth:sanctum']]);

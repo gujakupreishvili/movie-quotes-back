@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\MovieRequest;
 use App\Http\Resources\MovieResource;
 use App\Models\Movie;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\JsonResponse;
 
 class MovieController extends Controller
@@ -41,6 +42,26 @@ class MovieController extends Controller
 		]);
 	}
 
+public function show(int $id): JsonResponse
+{
+    $movie = Movie::with([
+        'genres',
+        'quotes' => function (HasMany $query): void {
+        $query->withCount(['likes', 'comments']);
+    },
+    ])->findOrFail($id);
+
+    if ($movie->user_id !== auth()->id()) {
+        return response()->json([
+            'message' => __('movie.unauthorized')
+        ], 403);
+    }
+
+    return response()->json([
+        'success' => __('movie.get'),
+        'movie'   => new MovieResource($movie),
+    ]);
+}
 	public function destroy(int $id): JsonResponse
 	{
 		$movie = Movie::findOrFail($id);
