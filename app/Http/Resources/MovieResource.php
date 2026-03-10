@@ -19,6 +19,7 @@ class MovieResource extends JsonResource
 			'genres'       => GenreResource::collection($this->whenLoaded('genres')),
 			'poster_url'   => $this->getFirstMediaUrl('posters'),
 			'quotes'       => QuoteListResource::collection($this->whenLoaded('quotes')),
+            'quotes_count' => $this->quotes_count ?? 0,
 		];
 	}
 }
