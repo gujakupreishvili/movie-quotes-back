@@ -4,14 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Events\QuoteCommented;
 use App\Events\QuoteLiked;
+use App\Filters\SearchFilter;
 use App\Http\Requests\CommentRequest;
 use App\Http\Requests\QuoteRequest;
+use App\Http\Resources\MovieSearchResource;
 use App\Http\Resources\QuoteResource;
+use App\Http\Resources\QuoteSearchResource;
+use App\Models\Movie;
 use App\Models\Quote;
 use App\Notifications\QuoteCommentedNotification;
 use App\Notifications\QuoteLikedNotification;
 use Illuminate\Database\Eloquent\Builder;
+use Pest\Support\Str;
+use Spatie\QueryBuilder\AllowedFilter;
+use Spatie\QueryBuilder\QueryBuilder;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 
 class QuoteController extends Controller
 {
@@ -30,22 +38,22 @@ class QuoteController extends Controller
 		]);
 	}
 
-	public function index(): JsonResponse
-	{
-		$quotes = Quote::with(['media', 'user', 'likes', 'comments.user' , 'movie'])
-			->withCount(['likes as likes_count' => function (Builder $query) {
-				$query->whereNull('deleted_at');
-			},
-				'comments as comments_count',
-			])
-			->latest()
-			->get();
+    public function index(Request $request): JsonResponse
+    {
+        $quotes = QueryBuilder::for(Quote::class)
+            ->allowedFilters([
+                AllowedFilter::custom('search', new SearchFilter()),
+            ])
+            ->with(['media', 'user', 'likes', 'comments.user', 'movie'])
+            ->withCount(['likes as likes_count' => fn (Builder $q) => $q->whereNull('deleted_at'), 'comments as comments_count'])
+            ->latest()
+            ->get();
 
-		return response()->json([
-			'success' => __('quote.get'),
-			'quotes'  => QuoteResource::collection($quotes),
-		]);
-	}
+        return response()->json([
+            'success' => __('quote.get'),
+            'quotes'  => QuoteResource::collection($quotes),
+        ]);
+    }
 
 	public function show(int $id): JsonResponse
 	{
