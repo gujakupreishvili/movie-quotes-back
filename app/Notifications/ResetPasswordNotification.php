@@ -41,6 +41,7 @@ class ResetPasswordNotification extends Notification
 				'url'   => $resetUrl,
 				'user'  => $notifiable,
 				'token' => $this->token,
+                'locale' => $this->userLocale ?? 'en',
 			]);
 	}
 }

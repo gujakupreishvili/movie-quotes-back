@@ -15,7 +15,7 @@
     <div style="max-width: 76.8125rem; margin: 0 auto; padding: 4.875rem 4rem 5.125rem;">
 
         <div style="width: 5.6875rem; height: 3.0625rem; margin: 0 auto 4.5625rem;">
-            <img src="{{ asset('images/logo.png') }}" alt="Movie Quotes Logo"
+            <img src="{{ asset('logo.png') }}" alt="Movie Quotes Logo"
                 style="width: 100%; height: 100%; object-fit: contain;" />
         </div>
         <div>
