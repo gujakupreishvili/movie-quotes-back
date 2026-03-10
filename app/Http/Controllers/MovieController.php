@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\MovieRequest;
 use App\Http\Resources\MovieResource;
 use App\Models\Movie;
+use App\Filters\MovieFilter;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\JsonResponse;
+use Spatie\QueryBuilder\AllowedFilter;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class MovieController extends Controller
 {
@@ -28,19 +31,21 @@ class MovieController extends Controller
 			'movie'   => $movie->load('genres'),
 		]);
 	}
+    public function index(): JsonResponse
+    {
+        $movies = QueryBuilder::for(Movie::class)
+            ->allowedFilters([
+                AllowedFilter::custom('search', new MovieFilter()),
+            ])
+            ->with(['genres'])
+            ->where('user_id', auth()->id())
+            ->get();
 
-	public function index(): JsonResponse
-	{
-		$user = auth()->user();
-		$movies = Movie::where('user_id', $user->id)
-					   ->with(['genres'])
-					   ->get();
-
-		return response()->json([
-			'success' => __('movie.get'),
-			'movies'  => MovieResource::collection($movies),
-		]);
-	}
+        return response()->json([
+            'success' => __('movie.get'),
+            'movies'  => MovieResource::collection($movies),
+        ]);
+    }
 
 public function show(int $id): JsonResponse
 {
