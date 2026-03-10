@@ -14,7 +14,7 @@ class VerifyNewEmail extends Notification
 
     public function toMail($notifiable): MailMessage
     {
-        $url = url("/api/email/change/verify/{$this->token}");
+        $url = url('email.change.verify', ['token' => $this->token]);
 
         return (new MailMessage)
             ->subject('Verify your new email')

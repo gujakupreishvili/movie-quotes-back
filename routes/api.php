@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/email/verify/{id}/{hash}', [VerificationController::class, 'verify'])->middleware('signed')->name('verification.verify');
-Route::get('/email/change/verify/{token}', [EmailChangeController::class, 'verify']);
+Route::get('/email/change/verify/{token}', [EmailChangeController::class, 'verify'])->name('email.change.verify');
 
 Route::middleware('setlocale')->group(function () {
 	Route::post('register/{locale?}', [RegisterController::class, 'register']);
