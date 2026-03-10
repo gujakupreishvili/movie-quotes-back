@@ -32,6 +32,7 @@ class VerifyEmailNotification extends Notification
 			->view('emails.verify-email', [
 				'url'  => $verificationUrl,
 				'user' => $notifiable,
+                'locale' => $this->userLocale ?? 'en',
 			]);
 	}
 
