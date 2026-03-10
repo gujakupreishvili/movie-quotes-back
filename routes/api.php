@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\LogOutController;
+use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\GenreController;
@@ -19,7 +19,7 @@ Route::middleware('setlocale')->group(function () {
 	Route::post('register/{locale?}', [RegisterController::class, 'register']);
 	Route::post('login/{locale?}', [LoginController::class, 'login']);
 });
-Route::post('/logout', [LogOutController::class, 'logout'])->middleware('auth:sanctum');
+Route::post('/logout', [LogoutController::class, 'logout'])->middleware('auth:sanctum');
 
 Route::middleware('setlocale')->controller(PasswordResetController::class)->group(function (): void {
 	Route::post('/forgot-password/{locale?}', 'forgotPassword');

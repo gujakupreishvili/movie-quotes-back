@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class LogOutController extends Controller
+class LogoutController extends Controller
 {
     public function logout(Request $request): JsonResponse
     {
