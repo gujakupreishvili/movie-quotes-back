@@ -27,6 +27,14 @@ class LoginController extends Controller
         }
 
         $user = Auth::user();
+
+        if (!$user->hasVerifiedEmail()) {
+            Auth::logout();
+            throw ValidationException::withMessages([
+                'login' => __("auth.unverified"),
+            ]);
+        }
+
         $user->tokens()->delete();
 
         $tokenName = 'auth-token';
