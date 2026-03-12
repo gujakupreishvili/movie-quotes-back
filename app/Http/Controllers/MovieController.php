@@ -38,6 +38,7 @@ class MovieController extends Controller
                 AllowedFilter::custom('search', new MovieFilter()),
             ])
             ->with(['genres'])
+            ->withCount('quotes')
             ->where('user_id', auth()->id())
             ->get();
 

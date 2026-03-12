@@ -5,4 +5,5 @@ return[
 	'successful'        => 'login successful',
 	'login.required'    => 'Email or name is required',
 	'password.required' => 'Password is required',
+	'unverified'        => 'Please verify your email address before logging in.',
 ];
