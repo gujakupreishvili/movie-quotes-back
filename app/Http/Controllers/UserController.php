@@ -29,7 +29,7 @@ class UserController extends Controller
                 'locale'  => $locale,
             ], now()->addDays(7));
 
-            $user->notify(new VerifyNewEmail($token));
+            $user->notify(new VerifyNewEmail($token, $locale));
 
             return response()->json([
                 'message' => 'Verification email sent to your new address.',
