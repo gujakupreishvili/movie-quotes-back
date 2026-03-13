@@ -16,7 +16,6 @@ class UserController extends Controller
 	public function update(UserUpdateRequest $request): JsonResponse
 	{
 		$user = $request->user();
-		//    i will add send notification.
 		if ($request->filled('email')) {
 			$user->email = $request->email;
 		}
