@@ -2,7 +2,7 @@
 
 use App\Models\User;
 
-test('authenticated user can get movies list', function () {
+test('authenticated user can get movies list', function (): void {
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)->get('/api/movie');
@@ -10,7 +10,7 @@ test('authenticated user can get movies list', function () {
     $response->assertStatus(200);
 });
 
-test('authenticated user can get quotes list', function () {
+test('authenticated user can get quotes list', function (): void {
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)->get('/api/quotes');
@@ -18,7 +18,7 @@ test('authenticated user can get quotes list', function () {
     $response->assertStatus(200);
 });
 
-test('unauthenticated user cannot get movies', function () {
+test('unauthenticated user cannot get movies', function (): void {
     $response = $this->getJson('/api/movie');
 
     $response->assertStatus(401);
