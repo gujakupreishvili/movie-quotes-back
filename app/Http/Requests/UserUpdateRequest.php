@@ -53,6 +53,7 @@ class UserUpdateRequest extends FormRequest
 			'name.max'    => __('user.name.max'),
 			'name.regex'  => __('user.name.regex'),
 			'name.unique' => __('user.name.regex'),
+            'name.unique' => __('user.name.unique'),
 
 			'email.string' => __('user.email.string'),
 			'email.email'  => __('user.email'),
