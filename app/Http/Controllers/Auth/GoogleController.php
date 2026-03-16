@@ -21,6 +21,14 @@ class GoogleController extends Controller
 
 	public function handleGoogleCallback(Request $request): RedirectResponse
 	{
+		if ($request->has('error')) {
+			$locale = $request->session()->get('google_locale', 'en');
+			$redirectPath = $request->session()->get('/');
+			$localePrefix = $locale === 'ka' ? '/ka' : '';
+
+			return redirect(config('app.frontend_url') . $localePrefix . $redirectPath);
+		}
+
 		$googleUser = Socialite::driver('google')->user();
 		$user = User::where('google_id', $googleUser->getId())->first();
 		if (!$user) {
