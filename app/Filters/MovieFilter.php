@@ -14,10 +14,16 @@ class MovieFilter implements Filter
         if (empty($searchValue)) {
             return $query;
         }
+        $driver = $query->getConnection()->getDriverName();
 
-        return $query->where(function (Builder $q) use ($searchValue) {
-            $q->whereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.ka'))) LIKE ?", ['%'.$searchValue.'%'])
-              ->orWhereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.en'))) LIKE ?", ['%'.$searchValue.'%']);
+        return $query->where(function (Builder $q) use ($searchValue, $driver) {
+            if ($driver === 'sqlite') {
+                $q->whereRaw("LOWER(JSON_EXTRACT(title, '$.ka')) LIKE ?", ['%'.$searchValue.'%'])
+                  ->orWhereRaw("LOWER(JSON_EXTRACT(title, '$.en')) LIKE ?", ['%'.$searchValue.'%']);
+            } else {
+                $q->whereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.ka'))) LIKE ?", ['%'.$searchValue.'%'])
+                  ->orWhereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.en'))) LIKE ?", ['%'.$searchValue.'%']);
+            }
         });
     }
 }

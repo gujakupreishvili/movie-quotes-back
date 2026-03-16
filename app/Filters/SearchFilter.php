@@ -8,8 +8,10 @@ use Spatie\QueryBuilder\Filters\Filter;
 
 class SearchFilter implements Filter
 {
+    private string $driver;
     public function __invoke(Builder $query, $searchValue, string $property): Builder
     {
+        $this->driver = $query->getConnection()->getDriverName();
         $searchValue = trim((string) $searchValue);
 
         if (Str::startsWith($searchValue, '@')) {
@@ -41,17 +43,22 @@ class SearchFilter implements Filter
     private function filterByMovieTitle(Builder $query, string $term): Builder
     {
         $value = mb_strtolower($term);
-        return $query
-            ->whereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.en'))) LIKE ?", ['%'.$value.'%'])
-            ->orWhereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.ka'))) LIKE ?", ['%'.$value.'%']);
+
+        return $this->driver === 'sqlite'
+            ? $query->whereRaw("LOWER(JSON_EXTRACT(title, '$.en')) LIKE ?", ['%'.$value.'%'])
+                    ->orWhereRaw("LOWER(JSON_EXTRACT(title, '$.ka')) LIKE ?", ['%'.$value.'%'])
+            : $query->whereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.en'))) LIKE ?", ['%'.$value.'%'])
+                    ->orWhereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`title`, '$.ka'))) LIKE ?", ['%'.$value.'%']);
     }
 
     private function filterByQuoteText(Builder $query, string $term): Builder
     {
         $value = mb_strtolower($term);
 
-        return $query
-            ->whereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`quote`, '$.en'))) LIKE ?", ['%'.$value.'%'])
-            ->orWhereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`quote`, '$.ka'))) LIKE ?", ['%'.$value.'%']);
+        return $this->driver === 'sqlite'
+            ? $query->whereRaw("LOWER(JSON_EXTRACT(quote, '$.en')) LIKE ?", ['%'.$value.'%'])
+                    ->orWhereRaw("LOWER(JSON_EXTRACT(quote, '$.ka')) LIKE ?", ['%'.$value.'%'])
+            : $query->whereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`quote`, '$.en'))) LIKE ?", ['%'.$value.'%'])
+                    ->orWhereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(`quote`, '$.ka'))) LIKE ?", ['%'.$value.'%']);
     }
 }
