@@ -30,10 +30,7 @@ class GoogleController extends Controller
 		}
 
 		$googleUser = Socialite::driver('google')->user();
-		$user = User::where('google_id', $googleUser->getId())->first();
-		if (!$user) {
-			$user = User::where('email', $googleUser->getEmail())->first();
-		}
+		$user = User::where('email', $googleUser->getEmail())->first();
 
 		if (!$user) {
 			$user = User::create([
@@ -44,24 +41,6 @@ class GoogleController extends Controller
 				'email_verified_at' => now(),
 				'avatar'            => $googleUser->getAvatar(),
 			]);
-		} else {
-			$updateData = [];
-
-			if (!$user->google_id) {
-				$updateData['google_id'] = $googleUser->getId();
-			}
-
-			if (!$user->avatar) {
-				$updateData['avatar'] = $googleUser->getAvatar();
-			}
-
-			if (!$user->email_verified_at) {
-				$updateData['email_verified_at'] = now();
-			}
-
-			if (!empty($updateData)) {
-				$user->update($updateData);
-			}
 		}
 
 		Auth::login($user);
@@ -69,9 +48,8 @@ class GoogleController extends Controller
 
 		$locale = $request->session()->get('google_locale', 'en');
 		$redirectPath = $request->session()->get('google_redirect', '/news-feed');
-
 		$localePrefix = $locale === 'ka' ? '/ka' : '';
 
-		return redirect((config('app.frontend_url')) . $localePrefix . $redirectPath . '?token=' . $token);
+		return redirect(config('app.frontend_url') . $localePrefix . $redirectPath . '?token=' . $token);
 	}
 }
